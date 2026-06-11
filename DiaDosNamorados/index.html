@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para o meu amor ❤️</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif;}
+
+body{
+height:100vh;
+overflow:hidden;
+background:linear-gradient(135deg,#100000,#3b0007,#72000d,#160003);
+color:white;
+text-align:center;
+}
+
+section{
+width:100%;
+height:100vh;
+display:none;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+padding:25px;
+}
+
+.active{display:flex;}
+
+h1,h2{
+font-size:clamp(2rem,6vw,4rem);
+margin-bottom:18px;
+text-shadow:0 0 22px rgba(255,40,70,.8);
+}
+
+p{
+font-size:clamp(1rem,3vw,1.3rem);
+max-width:900px;
+line-height:1.8;
+}
+
+button{
+margin-top:18px;
+padding:15px 30px;
+border:none;
+border-radius:40px;
+background:white;
+color:#8b000f;
+font-size:1rem;
+font-weight:bold;
+cursor:pointer;
+box-shadow:0 0 25px rgba(255,255,255,.35);
+transition:.3s;
+}
+
+button:hover{transform:scale(1.06);}
+
+.quiz-card,.carta{
+max-width:980px;
+background:rgba(0,0,0,.42);
+padding:38px;
+border-radius:30px;
+backdrop-filter:blur(8px);
+box-shadow:0 0 40px rgba(255,35,65,.45);
+border:1px solid rgba(255,255,255,.15);
+}
+
+.opcoes{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:14px;
+margin-top:25px;
+}
+
+.opcoes button{
+margin:0;
+background:rgba(255,255,255,.95);
+}
+
+.foto-container{
+height:76vh;
+max-width:95vw;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+img{
+height:100%;
+max-width:95vw;
+object-fit:contain;
+border-radius:25px;
+background:rgba(0,0,0,.35);
+padding:8px;
+box-shadow:0 0 35px rgba(255,30,60,.45);
+animation:fade 1s ease;
+}
+
+#mensagem{
+margin-top:18px;
+font-size:clamp(1.1rem,3vw,1.8rem);
+font-weight:600;
+text-shadow:0 0 15px rgba(255,60,80,.8);
+}
+
+.love-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:35px;
+align-items:center;
+max-width:1150px;
+width:100%;
+}
+
+.love-grid img{
+height:75vh;
+max-width:100%;
+}
+
+.lista{
+text-align:left;
+font-size:clamp(1rem,2.2vw,1.35rem);
+line-height:1.8;
+}
+
+.lista div{
+opacity:0;
+animation:showItem .8s forwards;
+}
+
+.final-grid{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:14px;
+max-width:1000px;
+width:95%;
+margin-top:25px;
+}
+
+.final-grid img{
+width:100%;
+height:205px;
+object-fit:cover;
+border-radius:18px;
+padding:4px;
+cursor:pointer;
+transition:.3s;
+}
+
+.final-grid img:hover{
+transform:scale(1.06);
+box-shadow:0 0 25px rgba(255,255,255,.55);
+}
+
+#fraseFinal{
+margin-top:25px;
+max-width:900px;
+font-size:clamp(1.1rem,3vw,1.5rem);
+line-height:1.8;
+background:rgba(0,0,0,.38);
+padding:24px;
+border-radius:24px;
+box-shadow:0 0 25px rgba(255,35,65,.35);
+transition:.3s;
+}
+
+.coracao{
+position:absolute;
+color:#ffb3bd;
+animation:subir linear infinite;
+opacity:.65;
+pointer-events:none;
+}
+
+@keyframes fade{
+from{opacity:0;transform:scale(.97);}
+to{opacity:1;transform:scale(1);}
+}
+
+@keyframes showItem{
+to{opacity:1;}
+}
+
+@keyframes subir{
+0%{transform:translateY(110vh) scale(.7);opacity:0;}
+20%{opacity:.75;}
+100%{transform:translateY(-120px) scale(1.2);opacity:0;}
+}
+
+@media(max-width:800px){
+.opcoes{grid-template-columns:1fr;}
+.love-grid{grid-template-columns:1fr;}
+.love-grid img{height:42vh;}
+.lista{text-align:center;}
+.final-grid{grid-template-columns:repeat(2,1fr);}
+.final-grid img{height:155px;}
+}
+</style>
+</head>
+
+<body>
+
+<audio id="musica" src="musica.mp3" loop></audio>
+
+<section id="inicio" class="active">
+<h1>❤️ Feliz Dia dos Namorados, meu amor ❤️</h1>
+<p>
+Antes de começar... preciso saber se você realmente me conhece.  
+Preparei uma missão especial para desbloquear uma surpresa feita com todo o meu amor. 😏
+</p>
+<button onclick="irParaQuiz()">Começar missão 🎮</button>
+</section>
+
+<section id="quiz">
+<div class="quiz-card">
+<h2 id="pergunta">Pergunta</h2>
+<p id="subtexto">Escolha uma opção, meu amor.</p>
+<div class="opcoes" id="opcoes"></div>
+</div>
+</section>
+
+<section id="desbloqueio">
+<h1>Você desbloqueou meu coração ❤️</h1>
+<p>
+Parabéns, meu amor. Você acertou tudo.  
+Mas eu já sabia que isso ia acontecer... afinal, você sempre está certa. 😘
+</p>
+<button onclick="iniciarApresentacao()">Abrir minha surpresa ❤️</button>
+</section>
+
+<section id="galeria">
+<div class="foto-container">
+<img id="foto" src="foto1.jpg">
+</div>
+<div id="mensagem">Desde que você chegou, minha vida ficou mais bonita ❤️</div>
+</section>
+
+<section id="coisas">
+<h2>15 coisas que eu amo em você ❤️</h2>
+
+<div class="love-grid">
+<img src="foto14.jpg">
+
+<div class="lista">
+<div style="animation-delay:.2s">😊 Seu sorriso</div>
+<div style="animation-delay:.6s">🥰 Seu jeito de cuidar de mim</div>
+<div style="animation-delay:1s">💪 Sua força de vontade</div>
+<div style="animation-delay:1.4s">🤍 Seu abraço</div>
+<div style="animation-delay:1.8s">✨ Sua companhia</div>
+<div style="animation-delay:2.2s">🫶 Sua sinceridade</div>
+<div style="animation-delay:2.6s">🌍 Seu coração gigante</div>
+<div style="animation-delay:3s">😍 Sua beleza</div>
+<div style="animation-delay:3.4s">👀 Seu olhar</div>
+<div style="animation-delay:3.8s">💌 Seu carinho</div>
+<div style="animation-delay:4.2s">🤝 O jeito que você me apoia</div>
+<div style="animation-delay:4.6s">🚀 A forma como você me faz querer ser melhor</div>
+<div style="animation-delay:5s">🔥 Sua determinação</div>
+<div style="animation-delay:5.4s">🕊️ A paz que você me traz</div>
+<div style="animation-delay:5.8s">👑 Você inteira</div>
+</div>
+</div>
+</section>
+
+<section id="carta">
+<div class="carta">
+<h2>Meu amor, essa carta é para você ❤️</h2>
+<p>
+Meu amor, obrigado por existir e por ter entrado na minha vida de um jeito tão bonito.
+Desde que você chegou, muita coisa mudou dentro de mim. Você trouxe amor, paz, sonhos
+e uma vontade enorme de ser melhor todos os dias.
+<br><br>
+Eu sou completamente apaixonado por você. Apaixonado pelo seu sorriso, pelo seu jeito,
+pela sua força, pelo seu carinho e pela forma como você faz tudo parecer mais leve quando está comigo.
+Você é minha parceira, minha melhor companhia e a pessoa com quem eu quero construir uma vida.
+<br><br>
+Obrigado por estar ao meu lado enquanto eu estudo, enquanto corro atrás dos meus objetivos
+e enquanto tento me tornar alguém melhor. Você me dá força até nos dias em que eu mesmo duvido de mim.
+<br><br>
+Eu não prometo que tudo vai ser perfeito, mas prometo que vou fazer de tudo para cuidar de nós.
+Prometo lutar pelo nosso futuro, crescer, melhorar, amadurecer e construir uma vida bonita ao seu lado.
+Uma vida com amor, respeito, parceria, conquistas, risadas e muitos momentos nossos.
+<br><br>
+Se eu pudesse escolher de novo, em qualquer vida, em qualquer lugar, eu escolheria você mil vezes.
+Eu te amo muito, meu amor. E isso aqui ainda é pouco perto de tudo que eu sinto por você.
+</p>
+</div>
+</section>
+
+<section id="final">
+<h2>Ainda temos muita história para viver ❤️</h2>
+<p>
+Clique em uma das nossas fotos para descobrir algo especial que eu penso sobre você.
+</p>
+
+<div class="final-grid">
+<img src="foto1.jpg" onclick="mostrarFrase(0)">
+<img src="foto3.jpg" onclick="mostrarFrase(1)">
+<img src="foto6.jpg" onclick="mostrarFrase(2)">
+<img src="foto8.jpg" onclick="mostrarFrase(3)">
+<img src="foto9.jpg" onclick="mostrarFrase(4)">
+<img src="foto10.jpg" onclick="mostrarFrase(5)">
+<img src="foto12.jpg" onclick="mostrarFrase(6)">
+<img src="foto13.jpg" onclick="mostrarFrase(7)">
+</div>
+
+<div id="fraseFinal">
+Nosso melhor momento ainda não aconteceu, porque ele está no futuro lindo que a gente ainda vai construir juntos. ❤️
+</div>
+
+<p style="margin-top:22px;">
+Com todo o meu amor,
+<br>
+Ian ❤️
+</p>
+</section>
+
+<script>
+const perguntas = [
+{
+pergunta:"Qual é o time do coração do Ian? 🔴⚫",
+subtexto:"Essa aqui está muito difícil, hein...",
+opcoes:["Flamengo 🔴⚫","Mengão 🏆","O maior do Rio 🔥","Flamengo de novo 😎"]
+},
+{
+pergunta:"O que o Ian mais ama na Raphaela? 😍",
+subtexto:"Pode escolher sem medo, porque aqui não tem erro.",
+opcoes:["Seu sorriso 😊","Sua força 💪","Seu coração gigante 🌍","Todas as alternativas ✨"]
+},
+{
+pergunta:"Quem normalmente está certa? 👑",
+subtexto:"Cuidado com essa resposta... ela é muito importante.",
+opcoes:["Raphaela 👑","Rainha Raphaela 👑","Sua Majestade Raphaela 👑","Todas as alternativas 😂"]
+},
+{
+pergunta:"O que a Raphaela menos gosta que o Ian faça? 🙄",
+subtexto:"Essa é uma brincadeira baseada em fatos reais.",
+opcoes:["Teimar 😅","Ficar distraído 🤯","Dormir tarde 😴","Todas as alternativas 😂"]
+},
+{
+pergunta:"Qual é o maior sonho do Ian? 🚀",
+subtexto:"Essa resposta tem tudo a ver com futuro.",
+opcoes:["Construir uma vida com você 🏡","Casar com você 💍","Vencer na vida ao seu lado 🚀","Todas as alternativas ❤️"]
+},
+{
+pergunta:"Quanto o Ian ama a Raphaela? 🌎",
+subtexto:"Agora ficou fácil demais.",
+opcoes:["Muito ❤️","Muito mesmo 🥹","Mais do que palavras explicam ✨","Mais que tudo nesse mundo 🌎"]
+}
+];
+
+let perguntaAtual = 0;
+
+function irParaQuiz(){
+mudarTela("inicio","quiz");
+mostrarPergunta();
+}
+
+function mostrarPergunta(){
+const q = perguntas[perguntaAtual];
+document.getElementById("pergunta").innerText = q.pergunta;
+document.getElementById("subtexto").innerText = q.subtexto;
+
+const opcoes = document.getElementById("opcoes");
+opcoes.innerHTML = "";
+
+q.opcoes.forEach(opcao=>{
+const btn = document.createElement("button");
+btn.innerText = opcao;
+btn.onclick = responder;
+opcoes.appendChild(btn);
+});
+}
+
+function responder(){
+perguntaAtual++;
+
+if(perguntaAtual >= perguntas.length){
+mudarTela("quiz","desbloqueio");
+return;
+}
+
+mostrarPergunta();
+}
+
+const fotos = [
+"foto1.jpg","foto2.jpg","foto3.jpg","foto4.jpg","foto5.jpg","foto6.jpg","foto7.jpg",
+"foto8.jpg","foto9.jpg","foto10.jpg","foto11.jpg","foto12.jpg","foto13.jpg"
+];
+
+const mensagens = [
+"Desde que você chegou, minha vida ficou mais bonita ❤️",
+"Com você, os momentos simples viram lembranças especiais ✨",
+"Obrigado por cada sorriso, cada abraço e cada cuidado 🥰",
+"Eu amo o nosso jeito, nossa bagunça e a nossa história 😂",
+"Você é minha melhor escolha todos os dias 💍",
+"Meu lugar favorito sempre vai ser ao seu lado 🏡",
+"Obrigado por estar comigo em cada fase 🤝",
+"Você me faz querer ser melhor, crescer e vencer 🚀",
+"Com você, tudo fica mais leve e mais bonito 🕊️",
+"Eu amo viver momentos com você 📸",
+"Que venham muitos outros sonhos, planos e conquistas juntos 🌎",
+"Você é minha namorada, minha parceira e minha futura esposa 👑",
+"Raphaela, eu te amo mais do que palavras conseguem explicar ❤️"
+];
+
+const frasesFinais = [
+"Você é a melhor parte dos meus dias. Quando eu olho para essa foto, lembro que qualquer momento fica especial quando é com você.",
+"Seu sorriso tem um jeito único de melhorar tudo ao meu redor. É uma das coisas mais lindas que eu já vi.",
+"Eu amo a forma como você cuida, sente, se importa e faz tudo com o coração.",
+"Você me faz acreditar que o futuro pode ser bonito. Com você, eu consigo enxergar planos, sonhos e uma vida inteira.",
+"Com você, até os momentos simples viram lembranças que eu quero guardar para sempre.",
+"Você é minha parceira, minha melhor companhia e o amor que eu quero levar para a vida.",
+"Eu ainda quero viver milhares de momentos ao seu lado: viagens, conquistas, risadas, planos e todos os sonhos que ainda vamos realizar.",
+"Se eu pudesse escolher novamente, eu escolheria você. Em qualquer lugar, em qualquer momento e em qualquer vida. ❤️"
+];
+
+let indice = 0;
+
+function iniciarApresentacao(){
+mudarTela("desbloqueio","galeria");
+
+const musica = document.getElementById("musica");
+musica.volume = 0.65;
+musica.play();
+
+setInterval(trocarFoto, 6500);
+
+setTimeout(()=>mudarTela("galeria","coisas"), 85000);
+setTimeout(()=>mudarTela("coisas","carta"), 115000);
+setTimeout(()=>mudarTela("carta","final"), 170000);
+}
+
+function trocarFoto(){
+indice++;
+if(indice >= fotos.length) indice = 0;
+
+const foto = document.getElementById("foto");
+foto.style.animation = "none";
+void foto.offsetWidth;
+foto.src = fotos[indice];
+foto.style.animation = "fade 1s ease";
+
+document.getElementById("mensagem").innerText = mensagens[indice];
+}
+
+function mostrarFrase(numero){
+const frase = document.getElementById("fraseFinal");
+frase.style.opacity = "0";
+
+setTimeout(()=>{
+frase.innerText = frasesFinais[numero];
+frase.style.opacity = "1";
+},300);
+}
+
+function mudarTela(atual, proxima){
+document.getElementById(atual).classList.remove("active");
+document.getElementById(proxima).classList.add("active");
+}
+
+function criarCoracao(){
+const c = document.createElement("div");
+c.className = "coracao";
+c.innerHTML = "❤️";
+c.style.left = Math.random()*100 + "vw";
+c.style.fontSize = 14 + Math.random()*24 + "px";
+c.style.animationDuration = 5 + Math.random()*6 + "s";
+document.body.appendChild(c);
+setTimeout(()=>c.remove(),11000);
+}
+
+setInterval(criarCoracao,450);
+</script>
+
+</body>
+</html>
